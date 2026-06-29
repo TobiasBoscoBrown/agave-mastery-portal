@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #FBF8F1;
+  color: #171513;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle grain overlay utility */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-bone-50 shadow-soft transition-all duration-300 hover:bg-terracotta-600 hover:shadow-lift hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-400 focus-visible:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-agave-800/20 bg-transparent px-7 py-3.5 text-sm font-semibold tracking-wide text-agave-900 transition-all duration-300 hover:border-agave-800/40 hover:bg-agave-800/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-agave-500;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-gold px-7 py-3.5 text-sm font-semibold tracking-wide text-agave-950 shadow-soft transition-all duration-300 hover:bg-amber-light hover:shadow-lift hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-light focus-visible:ring-offset-2;
+  }
+  .card {
+    @apply rounded-3xl border border-bone-200 bg-white shadow-soft;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-terracotta-500;
+  }
+  .input {
+    @apply w-full rounded-xl border border-bone-300 bg-bone-50 px-4 py-3 text-sm text-charcoal outline-none transition focus:border-agave-500 focus:ring-2 focus:ring-agave-500/20 placeholder:text-charcoal/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-agave-800/70;
+  }
+}
